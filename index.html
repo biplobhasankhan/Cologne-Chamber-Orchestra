@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cologne Chamber Orchestra - Classical Music Excellence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #d4af37;
+            --text-color: #ffffff;
+            --light-text: #b0b0b0;
+            --danger: #ff6b6b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--light-text);
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--accent-color);
+            background: transparent;
+            color: var(--accent-color);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent-color);
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 5px;
+            margin-top: 2rem;
+        }
+
+        .contact-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--text-color);
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 3rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--light-text);
+            line-height: 1.8;
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-item {
+            padding: 1.5rem;
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 3px;
+        }
+
+        .highlight-item strong {
+            color: var(--accent-color);
+        }
+
+        /* Albums Section */
+        .albums {
+            padding: 6rem 2rem;
+            background: var(--secondary-color);
+        }
+
+        .albums-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .albums-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .album-card {
+            background: rgba(26, 26, 46, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .album-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .album-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--accent-color), #8b7500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .album-image::before {
+            content: '♪';
+            font-size: 5rem;
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .album-info {
+            padding: 1.5rem;
+        }
+
+        .album-info h3 {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .album-year {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .album-tracks {
+            font-size: 0.85rem;
+            color: var(--light-text);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .album-link {
+            display: inline-block;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .album-link:hover {
+            color: var(--text-color);
+        }
+
+        /* Socials Section */
+        .socials {
+            padding: 6rem 2rem;
+            background: var(--primary-color);
+        }
+
+        .socials-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-card {
+            padding: 2rem;
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        .social-card:hover {
+            border-color: var(--accent-color);
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .social-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-card h4 {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .social-card p {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-contact {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-contact a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            color: var(--text-color);
+        }
+
+        .footer-text {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                gap: 1rem;
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .footer-contact {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .albums-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🎻 CCO</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#albums">Albums</a></li>
+                <li><a href="#socials">Socials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>COLOGNE CHAMBER ORCHESTRA</h1>
+            <p>Germany's Oldest Chamber Orchestra | Classical Excellence Since 1923</p>
+
+            <div class="hero-buttons">
+                <a href="https://open.spotify.com/artist/16WKM2I7sY0uccRe5tlRc6?si=v3ZlM5WRTs-1oD9n23mmnQ"
+                    class="btn btn-primary" target="_blank">
+                    🎵 Listen on Spotify
+                </a>
+                <a href="#albums" class="btn">Explore Albums</a>
+                <a href="#socials" class="btn">Follow Us</a>
+            </div>
+
+            <div class="contact-info">
+                <span>📧 Contact:</span>
+                <a href="mailto:ms.lamiya0089@gmail.com">ms.lamiya0089@gmail.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About The Orchestra</h2>
+        <div class="about-content scroll-fade">
+            <div class="about-text">
+                <h3>Excellence in Classical Music</h3>
+                <p>
+                    The Cologne Chamber Orchestra is Germany's oldest chamber orchestra, founded in 1923. With over a
+                    century of musical excellence, we specialize in performing Baroque and Classical-era music with
+                    insights from the historical-performance movement on modern instruments.
+                </p>
+                <p>
+                    Our orchestra has established a remarkable legacy with more than 200 recordings, primarily featured
+                    in the prestigious Naxos label catalog since 1995. We have toured extensively across Europe, Asia,
+                    and the Americas, bringing world-class performances to audiences worldwide.
+                </p>
+
+                <div class="highlights">
+                    <div class="highlight-item">
+                        <strong>Founded:</strong> 1923
+                    </div>
+                    <div class="highlight-item">
+                        <strong>Monthly Listeners:</strong> 537,409
+                    </div>
+                    <div class="highlight-item">
+                        <strong>Specialty:</strong> Baroque & Classical
+                    </div>
+                    <div class="highlight-item">
+                        <strong>Recordings:</strong> 200+
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-text">
+                <h3>Our Musical Journey</h3>
+                <p>
+                    From its inaugural concert featuring works by Bach, Handel, Vivaldi, and Tomaso Vitali, the
+                    orchestra has been at the forefront of early music performance. Under the visionary leadership of
+                    legendary conductors including Hermann Abendroth, Erich Kraack, and Helmut Müller-Brühl, we have
+                    continuously evolved while maintaining our commitment to musical authenticity.
+                </p>
+                <p>
+                    The orchestra pioneered historical-performance practices, performing as the Capella Clementina on
+                    historical instruments from 1976 to 1986. We returned to modern instruments in 1987, but continue to
+                    apply historical-performance principles in all our conducting and arrangements, ensuring every
+                    performance captures the essence and beauty of the original compositions.
+                </p>
+
+                <div class="highlights">
+                    <div class="highlight-item">
+                        <strong>Historical Tours:</strong> Switzerland, Asia, Americas
+                    </div>
+                    <div class="highlight-item">
+                        <strong>Base:</strong> Cologne, Germany
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Albums Section -->
+    <section class="albums" id="albums">
+        <div class="albums-container">
+            <h2 class="section-title">Featured Albums</h2>
+
+            <div class="albums-grid">
+                <!-- Album 1 -->
+                <div class="album-card scroll-fade">
+                    <div class="album-image">
+                        <span>♪</span>
+                    </div>
+                    <div class="album-info">
+                        <h3>Bach: Harpsichord Concertos</h3>
+                        <div class="album-year">1998</div>
+                        <div class="album-tracks">
+                            <strong>Featured Tracks:</strong>
+                            <ul style="list-style: none; margin-top: 0.5rem;">
+                                <li>• Concerto for 2 Keyboards in C Minor, BWV 1060</li>
+                                <li>• Concerto for 2 Keyboards in C Major, BWV 1061</li>
+                                <li>• Concerto for 3 Harpsichords, BWV 1064</li>
+                                <li>• Concerto for 4 Harpsichords, BWV 1065</li>
+                            </ul>
+                        </div>
+                        <a href="https://open.spotify.com/album/4oeVee0QfTVVX2UPvI5uqw?si=jGkN_KPzQkub2c9MMVTmwA"
+                            target="_blank" class="album-link">Listen on Spotify →</a>
+                    </div>
+                </div>
+
+                <!-- Album 2 -->
+                <div class="album-card scroll-fade">
+                    <div class="album-image">
+                        <span>♪</span>
+                    </div>
+                    <div class="album-info">
+                        <h3>Mozart: Complete Masses Vol. 6</h3>
+                        <div class="album-year">2025</div>
+                        <div class="album-tracks">
+                            <strong>Featured Masses:</strong>
+                            <ul style="list-style: none; margin-top: 0.5rem;">
+                                <li>• Mass in C Major, K. 257 "Credo"</li>
+                                <li>• Missa brevis in G Major, K. 49</li>
+                                <li>• Missa brevis in D Minor, K. 65</li>
+                                <li>• Missa brevis in C Major "Spatzenmesse"</li>
+                            </ul>
+                        </div>
+                        <a href="https://open.spotify.com/album/1qEFrzKjH6tNHyLIDaoQCe?si=OjRd2vAuTxevBCPJ7B_obw"
+                            target="_blank" class="album-link">Listen on Spotify →</a>
+                    </div>
+                </div>
+
+                <!-- Album 3 -->
+                <div class="album-card scroll-fade">
+                    <div class="album-image">
+                        <span>♪</span>
+                    </div>
+                    <div class="album-info">
+                        <h3>Bach: Orchestral Suites</h3>
+                        <div class="album-year">2000</div>
+                        <div class="album-tracks">
+                            <strong>Included Works:</strong>
+                            <ul style="list-style: none; margin-top: 0.5rem;">
+                                <li>• Orchestral Suites Nos. 1-4</li>
+                                <li>• BWV 1066-1069</li>
+                                <li>• Popular: Suite No. 3 - Air</li>
+                                <li>• Complete Instrumental Scores</li>
+                            </ul>
+                        </div>
+                        <a href="https://open.spotify.com/artist/16WKM2I7sY0uccRe5tlRc6?si=v3ZlM5WRTs-1oD9n23mmnQ"
+                            target="_blank" class="album-link">View More Albums →</a>
+                    </div>
+                </div>
+
+                <!-- Album 4 -->
+                <div class="album-card scroll-fade">
+                    <div class="album-image">
+                        <span>♪</span>
+                    </div>
+                    <div class="album-info">
+                        <h3>Telemann: Darmstadt Overtures</h3>
+                        <div class="album-year">1999</div>
+                        <div class="album-tracks">
+                            <strong>Specialty:</strong>
+                            <ul style="list-style: none; margin-top: 0.5rem;">
+                                <li>• Baroque Suites</li>
+                                <li>• Historical Instruments</li>
+                                <li>• Authentic Performances</li>
+                                <li>• Period-Appropriate Interpretation</li>
+                            </ul>
+                        </div>
+                        <a href="https://open.spotify.com/artist/16WKM2I7sY0uccRe5tlRc6?si=v3ZlM5WRTs-1oD9n23mmnQ"
+                            target="_blank" class="album-link">Explore Collection →</a>
+                    </div>
+                </div>
+
+                <!-- Album 5 -->
+                <div class="album-card scroll-fade">
+                    <div class="album-image">
+                        <span>♪</span>
+                    </div>
+                    <div class="album-info">
+                        <h3>Bach: Brandenburg Concertos</h3>
+                        <div class="album-year">2000</div>
+                        <div class="album-tracks">
+                            <strong>Collection Highlight:</strong>
+                            <ul style="list-style: none; margin-top: 0.5rem;">
+                                <li>• Complete Bach Concertos</li>
+                                <li>• Violin & Instrumental Pieces</li>
+                                <li>• Chamber Orchestra Arrangement</li>
+                                <li>• Award-Winning Recording</li>
+                            </ul>
+                        </div>
+                        <a href="https://open.spotify.com/artist/16WKM2I7sY0uccRe5tlRc6?si=v3ZlM5WRTs-1oD9n23mmnQ"
+                            target="_blank" class="album-link">Listen Now →</a>
+                    </div>
+                </div>
+
+                <!-- Album 6 -->
+                <div class="album-card scroll-fade">
+                    <div class="album-image">
+                        <span>♪</span>
+                    </div>
+                    <div class="album-info">
+                        <h3>Complete Classical Works</h3>
+                        <div class="album-year">2000</div>
+                        <div class="album-tracks">
+                            <strong>Comprehensive Collection:</strong>
+                            <ul style="list-style: none; margin-top: 0.5rem;">
+                                <li>• Multi-Volume Series</li>
+                                <li>• Orchestral Masterpieces</li>
+                                <li>• Historical Significance</li>
+                                <li>• Premium Audio Quality</li>
+                            </ul>
+                        </div>
+                        <a href="https://open.spotify.com/artist/16WKM2I7sY0uccRe5tlRc6?si=v3ZlM5WRTs-1oD9n23mmnQ"
+                            target="_blank" class="album-link">Discover All →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="https://open.spotify.com/artist/16WKM2I7sY0uccRe5tlRc6?si=v3ZlM5WRTs-1oD9n23mmnQ"
+                    target="_blank" class="btn btn-primary">
+                    View All Albums on Spotify
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Socials Section -->
+    <section class="socials" id="socials">
+        <div class="socials-container">
+            <h2 class="section-title">Follow Us</h2>
+
+            <div class="social-grid">
+                <a href="https://open.spotify.com/artist/16WKM2I7sY0uccRe5tlRc6?si=v3ZlM5WRTs-1oD9n23mmnQ"
+                    target="_blank" class="social-card scroll-fade">
+                    <div class="social-icon">🎵</div>
+                    <h4>Spotify</h4>
+                    <p>537K+ Monthly Listeners</p>
+                </a>
+
+                <a href="https://music.apple.com/us/artist/cologne-chamber-orchestra/2679952" target="_blank"
+                    class="social-card scroll-fade">
+                    <div class="social-icon">🎧</div>
+                    <h4>Apple Music</h4>
+                    <p>Stream Our Collection</p>
+                </a>
+
+                <a href="https://www.instagram.com/colognechamberorchestra/" target="_blank"
+                    class="social-card scroll-fade">
+                    <div class="social-icon">📸</div>
+                    <h4>Instagram</h4>
+                    <p>Behind the Scenes</p>
+                </a>
+
+                <a href="https://web.facebook.com/colognechamberorchestra" target="_blank"
+                    class="social-card scroll-fade">
+                    <div class="social-icon">👥</div>
+                    <h4>Facebook</h4>
+                    <p>Connect With Us</p>
+                </a>
+
+                <a href="https://youtube.com/channel/UCMVDwL95mj9L7qTLfn5vJTw?si=HS2yT0Qa6myveFIH" target="_blank"
+                    class="social-card scroll-fade">
+                    <div class="social-icon">▶️</div>
+                    <h4>YouTube</h4>
+                    <p>Performance Videos</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section / Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-contact">
+                <span>📧 <strong>Contact Us:</strong></span>
+                <a href="mailto:ms.lamiya0089@gmail.com">ms.lamiya0089@gmail.com</a>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Connect With Our Orchestra</h3>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="https://open.spotify.com/artist/16WKM2I7sY0uccRe5tlRc6" target="_blank"
+                        style="color: var(--accent-color); text-decoration: none;">Spotify</a>
+                    <span style="color: var(--light-text);">•</span>
+                    <a href="https://music.apple.com/us/artist/cologne-chamber-orchestra/2679952" target="_blank"
+                        style="color: var(--accent-color); text-decoration: none;">Apple Music</a>
+                    <span style="color: var(--light-text);">•</span>
+                    <a href="https://www.instagram.com/colognechamberorchestra/" target="_blank"
+                        style="color: var(--accent-color); text-decoration: none;">Instagram</a>
+                    <span style="color: var(--light-text);">•</span>
+                    <a href="https://web.facebook.com/colognechamberorchestra" target="_blank"
+                        style="color: var(--accent-color); text-decoration: none;">Facebook</a>
+                    <span style="color: var(--light-text);">•</span>
+                    <a href="https://youtube.com/channel/UCMVDwL95mj9L7qTLfn5vJTw" target="_blank"
+                        style="color: var(--accent-color); text-decoration: none;">YouTube</a>
+                </div>
+            </div>
+
+            <div class="footer-text">
+                <p>&copy; 2025 Cologne Chamber Orchestra. All rights reserved.</p>
+                <p>Germany's Oldest Chamber Orchestra | Excellence Since 1923</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll animation for fade-in elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-fade').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active navigation link
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.style.color = 'var(--text-color)';
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.color = 'var(--accent-color)';
+                }
+            });
+        });
+
+        // Add hover effect to album cards
+        document.querySelectorAll('.album-card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-10px)';
+            });
+            card.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        console.log('✨ Cologne Chamber Orchestra Website Loaded Successfully!');
+    </script>
+</body>
+
+</html>
